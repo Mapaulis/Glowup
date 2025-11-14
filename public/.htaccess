@@ -1,0 +1,21 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    
+    # Redirigir todo al index.php
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^(.*)$ index.php [L,QSA]
+    
+    # Prevenir acceso a archivos sensibles
+    RedirectMatch 403 ^/\.env$
+    RedirectMatch 403 ^/\.git
+</IfModule>
+
+# Prevenir listado de directorios
+Options -Indexes
+
+# Seguridad adicional
+<FilesMatch "\.(env|sql|md|json)$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
